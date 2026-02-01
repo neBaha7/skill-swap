@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Skill Swap{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Welcome, {{ user['name'] }}!</h1>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="number">{{ user['credits'] }}</div>
+            <div class="label">Credits Available</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ offers|length }}</div>
+            <div class="label">Skills You Offer</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ requests|length }}</div>
+            <div class="label">Skills You Need</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h2>🎯 Your Skills</h2>
+            {% if offers or requests %}
+            <ul class="skill-list">
+                {% for skill in offers %}
+                <li class="skill-item">
+                    <div>
+                        <span class="skill-name">{{ skill['name'] }}</span>
+                        <span class="skill-type offer">Offer</span>
+                    </div>
+                </li>
+                {% endfor %}
+                {% for skill in requests %}
+                <li class="skill-item">
+                    <div>
+                        <span class="skill-name">{{ skill['name'] }}</span>
+                        <span class="skill-type request">Need</span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            <a href="{{ url_for('profile') }}" class="btn btn-secondary btn-small" style="margin-top: 16px;">Manage
+                Skills</a>
+            {% else %}
+            <div class="empty-state">
+                <p>You haven't added any skills yet.</p>
+                <a href="{{ url_for('profile') }}" class="btn">Add Your First Skill</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>🤝 Recent Matches</h2>
+            {% if matches %}
+            {% for match in matches %}
+            <div class="match-card">
+                <div class="match-info">
+                    <h4>{{ match['user']['name'] }}</h4>
+                    <span class="match-type">{{ match['match_type'] }}</span>
+                    <div class="match-skill">{{ match['skill'] }}</div>
+                </div>
+                <a href="{{ url_for('chat', user_id=match['user']['id']) }}" class="btn btn-small">Message</a>
+            </div>
+            {% endfor %}
+            <a href="{{ url_for('matches') }}" class="btn btn-secondary btn-small" style="margin-top: 16px;">View All
+                Matches</a>
+            {% else %}
+            <div class="empty-state">
+                <p>No matches yet. Add more skills to find people!</p>
+                <a href="{{ url_for('profile') }}" class="btn">Add Skills</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if unread_count > 0 %}
+    <div class="card" style="background: linear-gradient(135deg, #0071e3 0%, #00c7be 100%); color: white;">
+        <h2 style="color: white;">📬 You have {{ unread_count }} unread message{{ 's' if unread_count > 1 else '' }}!
+        </h2>
+        <a href="{{ url_for('messages') }}" class="btn"
+            style="background: white; color: #0071e3; margin-top: 16px;">View Messages</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

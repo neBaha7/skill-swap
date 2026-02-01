@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Messages — Skill Swap{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Messages</h1>
+    </div>
+
+    <div class="card">
+        {% if conversations %}
+        <ul class="conversation-list">
+            {% for conv in conversations %}
+            <a href="{{ url_for('chat', user_id=conv['user']['id']) }}" class="conversation-item">
+                <div>
+                    <div class="conversation-name">{{ conv['user']['name'] }}</div>
+                    {% if conv['last_message'] %}
+                    <div class="conversation-preview">
+                        {{ conv['last_message']['content'][:50] }}{% if conv['last_message']['content']|length > 50
+                        %}...{% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% if conv['unread'] > 0 %}
+                <span class="unread-badge">{{ conv['unread'] }}</span>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <h2>No messages yet</h2>
+            <p>Find matches and start a conversation!</p>
+            <a href="{{ url_for('matches') }}" class="btn" style="margin-top: 16px;">Find Matches</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

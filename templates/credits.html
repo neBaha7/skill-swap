@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Credits — Skill Swap{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Your Credits</h1>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="stat-card" style="background: linear-gradient(135deg, #34c759 0%, #30d158 100%); color: white;">
+            <div class="number" style="color: white;">{{ user['credits'] }}</div>
+            <div class="label" style="color: rgba(255,255,255,0.9);">Credits Available</div>
+        </div>
+        <div class="card">
+            <h3>How Credits Work</h3>
+            <ul style="padding-left: 20px; color: var(--text-gray);">
+                <li>1 hour of help = 1 credit</li>
+                <li>Help someone → earn credits</li>
+                <li>Get help → spend credits</li>
+                <li>New users get 5 free credits</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Transaction History</h2>
+        {% if history %}
+        <ul class="credit-history">
+            {% for tx in history %}
+            <li class="credit-item">
+                <div>
+                    <span class="credit-amount {{ 'positive' if tx['amount'] > 0 else 'negative' }}">
+                        {{ '+' if tx['amount'] > 0 else '' }}{{ tx['amount'] }}
+                    </span>
+                    <span class="credit-reason">{{ tx['reason'] }}</span>
+                    {% if tx['other_user_name'] %}
+                    <span style="color: var(--text-gray);">with {{ tx['other_user_name'] }}</span>
+                    {% endif %}
+                </div>
+                <span class="credit-date">{{ tx['created_at'] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <p>No transactions yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

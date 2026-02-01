@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Skill Swap{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Your Profile</h1>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h2>Profile Info</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" class="form-input" value="{{ user['name'] }}" required
+                        minlength="2">
+                </div>
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" name="bio" class="form-input"
+                        placeholder="Tell others about yourself...">{{ user['bio'] or '' }}</textarea>
+                </div>
+                <button type="submit" class="btn">Save Changes</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Add New Skill</h2>
+            <form action="{{ url_for('add_skill') }}" method="POST">
+                <div class="form-group">
+                    <label for="skill_name">Skill Name</label>
+                    <input type="text" id="skill_name" name="skill_name" class="form-input"
+                        placeholder="e.g., Python, Spanish, Guitar" required>
+                </div>
+                <div class="form-group">
+                    <label for="skill_type">Type</label>
+                    <select id="skill_type" name="skill_type" class="form-input">
+                        <option value="offer">I can teach this (Offer)</option>
+                        <option value="request">I want to learn this (Request)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description (optional)</label>
+                    <textarea id="description" name="description" class="form-input"
+                        placeholder="More details about your skill level or what you want to learn..."></textarea>
+                </div>
+                <button type="submit" class="btn">Add Skill</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h2>🎁 Skills You Offer</h2>
+            {% if offers %}
+            <ul class="skill-list">
+                {% for skill in offers %}
+                <li class="skill-item">
+                    <div>
+                        <span class="skill-name">{{ skill['name'] }}</span>
+                        {% if skill['description'] %}
+                        <p class="skill-desc">{{ skill['description'] }}</p>
+                        {% endif %}
+                    </div>
+                    <form action="{{ url_for('delete_skill', skill_id=skill['id']) }}" method="POST" style="margin: 0;">
+                        <button type="submit" class="btn btn-small btn-danger">Remove</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty-state">
+                <p>No skills offered yet. Add skills you can teach!</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>🔍 Skills You Need</h2>
+            {% if requests %}
+            <ul class="skill-list">
+                {% for skill in requests %}
+                <li class="skill-item">
+                    <div>
+                        <span class="skill-name">{{ skill['name'] }}</span>
+                        {% if skill['description'] %}
+                        <p class="skill-desc">{{ skill['description'] }}</p>
+                        {% endif %}
+                    </div>
+                    <form action="{{ url_for('delete_skill', skill_id=skill['id']) }}" method="POST" style="margin: 0;">
+                        <button type="submit" class="btn btn-small btn-danger">Remove</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty-state">
+                <p>No requests yet. Add skills you want to learn!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

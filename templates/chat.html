@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with {{ other_user['name'] }} — Skill Swap{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <div>
+            <a href="{{ url_for('messages') }}" style="color: var(--accent-blue); text-decoration: none;">← Back to
+                Messages</a>
+            <h1 style="margin-top: 8px;">{{ other_user['name'] }}</h1>
+        </div>
+        <form action="{{ url_for('send_credit', to_user_id=other_user['id']) }}" method="POST"
+            style="display: flex; gap: 8px; align-items: center;">
+            <input type="hidden" name="reason" value="Skill swap with {{ other_user['name'] }}">
+            <button type="submit" class="btn btn-success btn-small">Send 1 Credit</button>
+        </form>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        {% if messages %}
+        {% for msg in messages %}
+        <div class="message {{ 'sent' if msg['sender_id'] == current_user['id'] else 'received' }}">
+            <div class="message-content">{{ msg['content'] }}</div>
+            <div class="message-time">{{ msg['created_at'] }}</div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <p>No messages yet. Start the conversation!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="chat-form">
+        <input type="text" name="message" class="form-input" placeholder="Type a message..." required autofocus>
+        <button type="submit" class="btn">Send</button>
+    </form>
+</div>
+
+<script>
+    // Scroll to bottom of chat
+    const chatMessages = document.getElementById('chat-messages');
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+</script>
+{% endblock %}

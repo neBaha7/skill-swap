@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Swap — Exchange Skills, Not Money{% endblock %}
+
+{% block content %}
+<header class="hero">
+    <div class="container">
+        <h1>Skill Swap</h1>
+        <p>Exchange Skills, Not Money</p>
+        <a href="{{ url_for('register') }}" class="btn">Get Started Free</a>
+    </div>
+</header>
+
+<section style="padding: 80px 20px;">
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>🎯 The Challenge</h2>
+                <h3>Help Is Expensive</h3>
+                <p>Professional services are often priced out of reach. Knowledge shouldn't have a paywall.</p>
+            </div>
+            <div class="card">
+                <h2>💡 Our Solution</h2>
+                <h3>Trade Skills, Not Cash</h3>
+                <p>Offer what you know, get what you need. 1 hour of help = 1 credit. It's that simple.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 80px 20px; background: white;">
+    <div class="container" style="text-align: center;">
+        <h2 style="font-size: 36px; margin-bottom: 40px;">How It Works</h2>
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="number">1</div>
+                <div class="label">Create your profile & list your skills</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">2</div>
+                <div class="label">Find people who need what you offer</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">3</div>
+                <div class="label">Swap skills & exchange credits</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 80px 20px; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 36px; margin-bottom: 16px;">Ready to swap?</h2>
+        <p style="color: var(--text-gray); margin-bottom: 32px; font-size: 18px;">
+            Join now and get 5 free credits to start.
+        </p>
+        <a href="{{ url_for('register') }}" class="btn">Sign Up Free</a>
+    </div>
+</section>
+{% endblock %}

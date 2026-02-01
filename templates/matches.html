@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Matches — Skill Swap{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Your Matches</h1>
+        <p style="color: var(--text-gray);">People who match your skills</p>
+    </div>
+
+    {% if matches %}
+    <div class="dashboard-grid">
+        {% for match in matches %}
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <h2>{{ match['user']['name'] }}</h2>
+                    {% if match['user']['bio'] %}
+                    <p style="color: var(--text-gray); margin-bottom: 12px;">{{ match['user']['bio'] }}</p>
+                    {% endif %}
+                    <span class="skill-type {{ 'offer' if 'help you' in match['match_type'] else 'request' }}">
+                        {{ match['match_type'] }}
+                    </span>
+                    <div class="match-skill" style="margin-top: 8px;">
+                        Skill: <strong>{{ match['skill'] }}</strong>
+                    </div>
+                </div>
+                <a href="{{ url_for('chat', user_id=match['user']['id']) }}" class="btn">Message</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+        <div class="empty-state">
+            <h2>No matches yet</h2>
+            <p>Add more skills to your profile to find people who can help you or need your help!</p>
+            <a href="{{ url_for('profile') }}" class="btn" style="margin-top: 16px;">Add Skills</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
